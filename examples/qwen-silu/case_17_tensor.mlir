@@ -48,4 +48,3 @@ module {
     return %10 : tensor<622592xf16>
   }
 }
-

@@ -12,4 +12,3 @@ module {
     return %7 : tensor<622592xf16>
   }
 }
-
