@@ -108,3 +108,47 @@ environments are not included.
 
 This repository currently preserves a research baseline rather
 than a fully automated, one-command build.
+
+## Replaying Qwen Kernel 01
+
+The repository provides a replay script that lowers the saved
+annotated TTIR into StableHLO without running the original
+Qwen model or requiring a GPU.
+
+### Prerequisites
+
+- Python 3
+- A compiled `triton-shared-opt` containing the custom passes
+- A compiled `stablehlo-opt` containing `--v8-tensor-to-stablehlo`
+
+### Run
+
+```bash
+python3 scripts/ir-trace/replay_qwen01_pipeline.py
+```
+
+If the optimizer binaries are not found automatically, specify
+their paths explicitly:
+
+```bash
+export TRITON_SHARED_OPT=/path/to/triton-shared-opt
+export STABLEHLO_OPT=/path/to/stablehlo-opt
+
+python3 scripts/ir-trace/replay_qwen01_pipeline.py
+```
+
+The script produces nine intermediate MLIR files under
+`results/qwen01-replay/`.
+
+### Verify the output
+
+Compare the generated StableHLO with the saved reference:
+
+```bash
+diff -u -B \
+  examples/qwen-kernel01/09_stablehlo.mlir \
+  results/qwen01-replay/09_stablehlo.mlir
+```
+
+This replay verifies the lowering pipeline on a saved kernel.
+It does not independently verify runtime numerical equivalence.
