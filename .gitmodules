@@ -1,0 +1,9 @@
+[submodule "triton_shared"]
+	path = triton_shared
+	url = https://github.com/Charlie-Tsai1123/triton-shared.git
+[submodule "stablehlo-src"]
+	path = stablehlo-src
+	url = https://github.com/Charlie-Tsai1123/stablehlo.git
+[submodule "triton"]
+	path = triton
+	url = https://github.com/triton-lang/triton.git

@@ -1,0 +1,1 @@
+triton_poi_fused_silu_0 | T, T, 3000, XBLOCK=4096, num_warps=8, num_stages=1 | (1, 1, 1)

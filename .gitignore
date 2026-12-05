@@ -1,0 +1,57 @@
+# Python virtual environments
+/.venv*/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local caches
+/.cache/
+/cache/
+/triton_dump/
+
+# Generated experiment outputs
+/dumps/
+/results/
+/torch_compile_debug/
+/.../
+
+# Build artifacts
+**/build/
+**/dist/
+**/CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.a
+*.so
+*.dylib
+*.log
+
+# Large model and data files
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+*.npy
+*.npz
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and temporary files
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Experimental source backups
+*.bak
+*.bak-*
+*.pre-*.py
+*.pre_*.py
