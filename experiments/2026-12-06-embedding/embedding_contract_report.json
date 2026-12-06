@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "wrapper": "/home/charlie-tsai/workspace/triton-tensor-lowering/torch_compile_debug/run_2026_11_09_12_08_53_959014-pid_23593/torchinductor/model__0_inference_0.0/output_code.py",
+  "wrapper_sha256": "afb738f5de36cc73fedce9f2e354595697e5bccf7f273d826dd2bf07f9c9ffe1",
+  "input_kind": "scaled synthetic benchmark, integer inputs unchanged",
+  "index_range": [
+    0,
+    151935
+  ],
+  "expected_sites": {
+    "03": [
+      1496
+    ],
+    "09": [
+      1402
+    ],
+    "10": [
+      1432
+    ],
+    "12": [
+      1336
+    ]
+  },
+  "observed_launches": [
+    {
+      "case": "12",
+      "line": 1336,
+      "status": "PASS",
+      "pointer_args": 4,
+      "pairwise_checks": 6,
+      "min_index": 0,
+      "max_index": 0
+    },
+    {
+      "case": "09",
+      "line": 1402,
+      "status": "PASS",
+      "pointer_args": 5,
+      "pairwise_checks": 10,
+      "min_index": 0,
+      "max_index": 0
+    },
+    {
+      "case": "10",
+      "line": 1432,
+      "status": "PASS",
+      "pointer_args": 6,
+      "pairwise_checks": 15,
+      "min_index": 0,
+      "max_index": 0
+    },
+    {
+      "case": "03",
+      "line": 1496,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21,
+      "min_index": 0,
+      "max_index": 0
+    }
+  ],
+  "total_pairwise_checks": 52,
+  "kernel_replacement": false
+}

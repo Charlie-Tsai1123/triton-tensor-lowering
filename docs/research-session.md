@@ -229,3 +229,38 @@ Embedding and masked gather recovery:
 cases 03, 09, 10, 12.
 
 Target conditional kernel coverage: 15/20.
+
+## 9. Embedding and Indirect Memory Access Recovery
+
+- Formal StableHLO coverage: 10/20.
+- Conditional StableHLO coverage: 15/20.
+- Conditional LiteRT numerical coverage: 15/20.
+- Embedding cases: 03, 09, 10, 12.
+- Numerical validation: 24 trials, 30 output tensors.
+- Compared elements: 3,440,640.
+- Elements outside tolerance: 0.
+- Wrapper contract validation: 4/4 launches.
+- Pairwise alias checks: 52.
+
+### Backend legalization
+
+FP16 GatherND is rejected by the tested LiteRT converter.
+
+The backend-specific export adapter uses:
+
+    FP16 -> Bitcast INT16 -> Gather -> Bitcast FP16
+
+The original recovered StableHLO remains unchanged.
+
+### Limitations
+
+- Embedding recovery requires alias and index bounds contracts.
+- Wrapper probe used synthetic all-zero token IDs.
+- Runtime guards must remain active for future inputs.
+- Bitcast zero-copy behavior has not been established.
+- Full wrapper replacement and NPU execution remain unverified.
+
+### Next milestone
+
+Recover masked softmax for XBLOCK=1, 8, and 32.
+Target conditional numerical coverage: 18/20.

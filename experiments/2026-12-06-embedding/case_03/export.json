@@ -1,0 +1,12 @@
+{
+  "source_sha256": "427106c3e4eca229ad0e17483bc9688face48de8a1a1e41d7ae32bce4a49032f",
+  "adapted_sha256": "2d24da3e493d4a7a050d0b147623754f4f7032426c89ba4886ad6b9a72688258",
+  "legalization": "fp16-i16-bitcast-gather",
+  "legalized_sha256": "eece08bd74724f157f87a59a13a7f5a64135dabbfc6c96a382465781a4bfcf05",
+  "model_sha256": "8c077834802370ccaea87e0a3c7d0b3bfcd829debc4457d9a9a3c7a110fd3d42",
+  "output_args": [
+    0,
+    6
+  ],
+  "bytes": 4300
+}

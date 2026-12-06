@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "atol": 0.0002,
+  "rtol": 0.002,
+  "model_sha256": "63c21d5976a8c4fb1d42e641e502afcf234772ca5a258bbcaf4b6bd559120b51",
+  "table_sha256": "e6a3b5341ab28d4d4fa5a0a6fb2caa9ff4cee7f88f1236542f2d651c242bba95",
+  "legalization": "fp16-i16-bitcast-gather",
+  "legalized_sha256": "41d5e289d1866a1dc1c4360d2e6ed2cd813f5cf1f35d5158c6c2dd94eb4d0bc4",
+  "output_args": [
+    4
+  ],
+  "trials": [
+    {
+      "4": {
+        "gpu": {
+          "max_abs": 0.00048828125,
+          "mean_abs": 9.579317783448005e-09,
+          "bit_mismatches": 5,
+          "outside_tolerance": 0
+        },
+        "numpy": {
+          "max_abs": 0.0009765625,
+          "mean_abs": 2.8737954238522434e-08,
+          "bit_mismatches": 8,
+          "outside_tolerance": 0
+        }
+      }
+    },
+    {
+      "4": {
+        "gpu": {
+          "max_abs": 0.001953125,
+          "mean_abs": 5.2686250029410076e-08,
+          "bit_mismatches": 8,
+          "outside_tolerance": 0
+        },
+        "numpy": {
+          "max_abs": 0.001953125,
+          "mean_abs": 3.259629011154175e-08,
+          "bit_mismatches": 8,
+          "outside_tolerance": 0
+        }
+      }
+    },
+    {
+      "4": {
+        "gpu": {
+          "max_abs": 0.001953125,
+          "mean_abs": 5.8806367775332546e-08,
+          "bit_mismatches": 9,
+          "outside_tolerance": 0
+        },
+        "numpy": {
+          "max_abs": 0.001953125,
+          "mean_abs": 4.7364405730832004e-08,
+          "bit_mismatches": 11,
+          "outside_tolerance": 0
+        }
+      }
+    },
+    {
+      "4": {
+        "gpu": {
+          "max_abs": 0.00048828125,
+          "mean_abs": 1.7096422055828953e-08,
+          "bit_mismatches": 7,
+          "outside_tolerance": 0
+        },
+        "numpy": {
+          "max_abs": 0.00048828125,
+          "mean_abs": 1.3836792156496358e-08,
+          "bit_mismatches": 4,
+          "outside_tolerance": 0
+        }
+      }
+    },
+    {
+      "4": {
+        "gpu": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "bit_mismatches": 0,
+          "outside_tolerance": 0
+        },
+        "numpy": {
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "bit_mismatches": 0,
+          "outside_tolerance": 0
+        }
+      }
+    },
+    {
+      "4": {
+        "gpu": {
+          "max_abs": 0.0009765625,
+          "mean_abs": 1.4901161193847656e-08,
+          "bit_mismatches": 4,
+          "outside_tolerance": 0
+        },
+        "numpy": {
+          "max_abs": 0.0009765625,
+          "mean_abs": 5.002532788012104e-08,
+          "bit_mismatches": 9,
+          "outside_tolerance": 0
+        }
+      }
+    }
+  ]
+}
