@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "wrapper": "/home/charlie-tsai/workspace/triton-tensor-lowering/torch_compile_debug/run_2026_11_09_12_08_53_959014-pid_23593/torchinductor/model__0_inference_0.0/output_code.py",
+  "wrapper_sha256": "afb738f5de36cc73fedce9f2e354595697e5bccf7f273d826dd2bf07f9c9ffe1",
+  "tile_forced": false,
+  "finite_scores_only": true,
+  "trials": [
+    {
+      "trial": 0,
+      "name": "all_valid",
+      "max_abs": 3.0517578125e-05,
+      "mean_abs": 6.153381137963265e-10,
+      "bit_mismatches": 13,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 0.000244140625
+    },
+    {
+      "trial": 1,
+      "name": "random_padding",
+      "max_abs": 6.103515625e-05,
+      "mean_abs": 9.313225746154785e-10,
+      "bit_mismatches": 9,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 0.000244140625
+    },
+    {
+      "trial": 2,
+      "name": "left_padding",
+      "max_abs": 6.103515625e-05,
+      "mean_abs": 5.820766091346741e-10,
+      "bit_mismatches": 9,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 0.000244140625
+    },
+    {
+      "trial": 3,
+      "name": "all_masked_random",
+      "max_abs": 7.62939453125e-06,
+      "mean_abs": 4.989227919693917e-10,
+      "bit_mismatches": 20,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 9.5367431640625e-05
+    },
+    {
+      "trial": 4,
+      "name": "all_masked_zero",
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "bit_mismatches": 0,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 0.0
+    },
+    {
+      "trial": 5,
+      "name": "large_scores",
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "bit_mismatches": 0,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 0.0002377033233642578
+    },
+    {
+      "trial": 6,
+      "name": "nonbinary_int64_mask",
+      "max_abs": 1.52587890625e-05,
+      "mean_abs": 2.660921760710977e-10,
+      "bit_mismatches": 6,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 0.000244140625
+    },
+    {
+      "trial": 7,
+      "name": "single_valid_key",
+      "max_abs": 7.62939453125e-06,
+      "mean_abs": 6.652304262999564e-10,
+      "bit_mismatches": 29,
+      "outside_tolerance": 0,
+      "max_row_sum_error": 8.392333984375e-05
+    }
+  ]
+}

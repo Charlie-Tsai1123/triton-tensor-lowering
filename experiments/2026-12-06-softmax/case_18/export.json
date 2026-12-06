@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "case": 18,
+  "bytes": 2067432,
+  "original_sha256": "4e0d92b09502bc7a0fb60a90b8f6ba3ba28e21ad2bb9012026e298e521dc470f",
+  "adapted_sha256": "9b11ba2d791bffea2c0d5d89d9626acd4b5e955368c02b2db20aa555cfe5e8fe",
+  "model_sha256": "065cb71301cd4c8a852ba228132f30e76daf1ea875c0f71e66a563db145a2a2f",
+  "legalized_sha256": "224404cb0ed1f65e50507b01685d5ef789143ca9c81b048793b767b5b1e634bb",
+  "legalization": "maxnum: NaN-to-negative-infinity before simple maximum reduction"
+}

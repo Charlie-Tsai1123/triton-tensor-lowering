@@ -264,3 +264,42 @@ The original recovered StableHLO remains unchanged.
 
 Recover masked softmax for XBLOCK=1, 8, and 32.
 Target conditional numerical coverage: 18/20.
+
+## 10. Tiling-independent Masked Softmax Recovery
+
+- Cases: 16, 18, 20.
+- XBLOCK: 1, 8, 32.
+- Grid X: 1792, 224, 56.
+- Recovered tensor shape: 1792 x 128.
+- Formal StableHLO coverage: 10/20.
+- Cumulative conditional numerical coverage: 18/20.
+- Numerical validation: 24 trials across three models.
+- Compared elements: 5,505,024.
+- Elements outside tolerance: 0.
+- Maximum absolute error against GPU: 0.00006103515625.
+- Bit mismatches against GPU: 312.
+- Embedding IR regression: 4/4 PASS.
+
+### Backend legalization
+
+Move NaN handling outside the MaxNum reduction:
+
+    NaN preprocessing -> simple maximum reduction
+
+This enables native LiteRT REDUCE_MAX while preserving
+the original finite attention mask bias (-65504).
+
+### Limitations
+
+- Recovery assumes complete contiguous row tiles.
+- Disjoint-buffer contracts are required.
+- Numerical tests use finite scores.
+- Three lowered models share one original GPU reference.
+- GPU tile specializations were not individually forced.
+- Coverage refers to captured TTIR instances, not the full model.
+- Native CPU and NPU deployment remain unverified.
+
+### Next milestone
+
+Recover RoPE, masked gathers and permuted scatter
+for cases 07 and 15.

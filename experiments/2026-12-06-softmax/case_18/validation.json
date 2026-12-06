@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "atol": 0.0002,
+  "rtol": 0.002,
+  "model_sha256": "065cb71301cd4c8a852ba228132f30e76daf1ea875c0f71e66a563db145a2a2f",
+  "case": 18,
+  "reference_case": 16,
+  "reference_sha256": "c5d35a821e772b6cafac41dfe5b96d6dd57cee9ccb5cb407fc9eb13044f36280",
+  "gpu_tile_forced": false,
+  "finite_scores_only": true,
+  "trials": [
+    {
+      "trial": 0,
+      "name": "all_valid",
+      "gpu": {
+        "max_abs": 3.0517578125e-05,
+        "mean_abs": 6.153381137963265e-10,
+        "bit_mismatches": 15,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      },
+      "numpy": {
+        "max_abs": 3.0517578125e-05,
+        "mean_abs": 8.315380051193699e-10,
+        "bit_mismatches": 18,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      }
+    },
+    {
+      "trial": 1,
+      "name": "random_padding",
+      "gpu": {
+        "max_abs": 3.0517578125e-05,
+        "mean_abs": 7.65014995796065e-10,
+        "bit_mismatches": 10,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      },
+      "numpy": {
+        "max_abs": 6.103515625e-05,
+        "mean_abs": 1.0311070886004359e-09,
+        "bit_mismatches": 11,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      }
+    },
+    {
+      "trial": 2,
+      "name": "left_padding",
+      "gpu": {
+        "max_abs": 6.103515625e-05,
+        "mean_abs": 5.987073614655003e-10,
+        "bit_mismatches": 14,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      },
+      "numpy": {
+        "max_abs": 6.103515625e-05,
+        "mean_abs": 1.0809994011040658e-09,
+        "bit_mismatches": 19,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      }
+    },
+    {
+      "trial": 3,
+      "name": "all_masked_random",
+      "gpu": {
+        "max_abs": 7.62939453125e-06,
+        "mean_abs": 7.816457481268912e-10,
+        "bit_mismatches": 32,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 9.5367431640625e-05
+      },
+      "numpy": {
+        "max_abs": 7.62939453125e-06,
+        "mean_abs": 6.818611786307827e-10,
+        "bit_mismatches": 26,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 9.5367431640625e-05
+      }
+    },
+    {
+      "trial": 4,
+      "name": "all_masked_zero",
+      "gpu": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "bit_mismatches": 0,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.0
+      },
+      "numpy": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "bit_mismatches": 0,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.0
+      }
+    },
+    {
+      "trial": 5,
+      "name": "large_scores",
+      "gpu": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "bit_mismatches": 0,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.0002377033233642578
+      },
+      "numpy": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "bit_mismatches": 0,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.0002377033233642578
+      }
+    },
+    {
+      "trial": 6,
+      "name": "nonbinary_int64_mask",
+      "gpu": {
+        "max_abs": 3.0517578125e-05,
+        "mean_abs": 4.989227919693917e-10,
+        "bit_mismatches": 7,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      },
+      "numpy": {
+        "max_abs": 3.0517578125e-05,
+        "mean_abs": 6.984919309616089e-10,
+        "bit_mismatches": 11,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 0.000244140625
+      }
+    },
+    {
+      "trial": 7,
+      "name": "single_valid_key",
+      "gpu": {
+        "max_abs": 7.62939453125e-06,
+        "mean_abs": 5.488151044730216e-10,
+        "bit_mismatches": 26,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 8.392333984375e-05
+      },
+      "numpy": {
+        "max_abs": 7.62939453125e-06,
+        "mean_abs": 6.153381137963265e-10,
+        "bit_mismatches": 27,
+        "outside_tolerance": 0,
+        "max_row_sum_error": 8.392333984375e-05
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+065cb71301cd4c8a852ba228132f30e76daf1ea875c0f71e66a563db145a2a2f  results/softmax_litert/direct/case_16/model.tflite
+065cb71301cd4c8a852ba228132f30e76daf1ea875c0f71e66a563db145a2a2f  results/softmax_litert/direct/case_18/model.tflite
+065cb71301cd4c8a852ba228132f30e76daf1ea875c0f71e66a563db145a2a2f  results/softmax_litert/direct/case_20/model.tflite
