@@ -183,3 +183,49 @@ python scripts/qwen_silu_litert.py reference
 ## 7. Git 保存注意事項
 
 先 Commit/Push 修改的 Triton-Shared 和 StableHLO 研究分支，再於主專案 `git add triton_shared stablehlo-src` 更新 submodule gitlinks。不要向上游官方 repository Push。主專案應保存測試程式、精選 IR、coverage CSV、validation JSON 與本手冊；不要加入 `.venv-*`、build、cache、模型權重、reference NPZ 或整個 results 目錄。研究分支已 Push 成功的既有基準不代表本次新修改已上傳。
+
+## 8. Reduction and Multi-output Checkpoint
+
+### Results
+
+- Formal StableHLO coverage: 10/20.
+- Conditional StableHLO coverage: 11/20.
+- Kernel-level LiteRT numerical validation: 11/20.
+- Grid metadata coverage: 17/20.
+- Single-output RMSNorm: 4/4 PASS.
+- Multi-output RMSNorm: 6 trials, both outputs PASS.
+- Runtime alias validation: 11/11 launches, 231 pairwise checks.
+- Same-pointer and partial-overlap negative tests: PASS.
+
+Case 14 requires a disjoint-buffer contract.
+Runtime observations do not constitute a static alias proof.
+Full wrapper replacement has not yet been validated.
+
+### Reproduce the formal coverage audit
+
+    QWEN_TTIR_ROOT="$PWD/dumps/inductor/qwen05b_annotated_grid_v2" \
+    QWEN_AUDIT_OUT="$PWD/results/qwen_coverage_audit_v2" \
+    python3 scripts/audit_qwen_coverage.py
+
+### RMSNorm direct conversion and verification
+
+    "$DIRECT_CONVERTER" scripts/qwen_rmsnorm_litert.py export
+    python scripts/qwen_rmsnorm_litert.py reference
+    "$RUNTIME" scripts/qwen_rmsnorm_litert.py verify
+
+### Multi-output conversion and verification
+
+    "$DIRECT_CONVERTER" scripts/qwen_multi_output_litert.py export
+    python scripts/qwen_multi_output_litert.py reference
+    "$RUNTIME" scripts/qwen_multi_output_litert.py verify
+
+### Wrapper alias validation
+
+    python scripts/probe_qwen_wrapper_alias.py
+
+### Next milestone
+
+Embedding and masked gather recovery:
+cases 03, 09, 10, 12.
+
+Target conditional kernel coverage: 15/20.

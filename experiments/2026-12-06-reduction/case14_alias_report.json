@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "wrapper": "/home/charlie-tsai/workspace/triton-tensor-lowering/torch_compile_debug/run_2026_11_09_12_08_53_959014-pid_23593/torchinductor/model__0_inference_0.0/output_code.py",
+  "wrapper_sha256": "afb738f5de36cc73fedce9f2e354595697e5bccf7f273d826dd2bf07f9c9ffe1",
+  "input_kind": "scaled synthetic benchmark",
+  "expected_sites": [
+    1684,
+    1871,
+    2058,
+    2245,
+    2432,
+    2619,
+    2806,
+    2993,
+    3180,
+    3367,
+    3560
+  ],
+  "observed_launches": [
+    {
+      "line": 1684,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 1871,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 2058,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 2245,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 2432,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 2619,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 2806,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 2993,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 3180,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 3367,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    },
+    {
+      "line": 3560,
+      "status": "PASS",
+      "pointer_args": 7,
+      "pairwise_checks": 21
+    }
+  ]
+}

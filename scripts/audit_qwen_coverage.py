@@ -4,8 +4,8 @@ import os
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-TTIR_ROOT = ROOT / "dumps/inductor/qwen05b_annotated_grid"
-OUT = ROOT / "results/qwen_coverage_audit"
+TTIR_ROOT = Path(os.environ.get("QWEN_TTIR_ROOT", str(ROOT / "dumps/inductor/qwen05b_annotated_grid"))).resolve()
+OUT = Path(os.environ.get("QWEN_AUDIT_OUT", str(ROOT / "results/qwen_coverage_audit"))).resolve()
 OUT.mkdir(parents=True, exist_ok=True)
 
 ts_candidates = sorted(
@@ -69,6 +69,7 @@ for index, source in enumerate(sources, 1):
 
     for name, tool, flags in stages:
         dest = case_dir / f"{name}.mlir"
+        dest.unlink(missing_ok=True)
         cmd = [str(tool), str(current), *flags, "-o", str(dest)]
 
         try:
@@ -119,7 +120,7 @@ for index, source in enumerate(sources, 1):
 csv_path = OUT / "coverage.csv"
 
 with csv_path.open("w", newline="") as f:
-    writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+    writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
 

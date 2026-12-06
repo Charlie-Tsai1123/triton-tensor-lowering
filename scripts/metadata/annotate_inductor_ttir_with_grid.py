@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proof-of-concept: annotate TorchInductor TTIR args and simple pointwise grids.
+"""Proof-of-concept: annotate TorchInductor TTIR args and simple pointwise and static row-reduction grids.
 
 Reads output_code.py statically (does NOT import/execute it). For now, it annotates
 only dense row-major contiguous, offset-0 tensor arguments, which the current
@@ -316,6 +316,60 @@ def infer_pointwise_grid(ttir: str, scalar_launches: list[tuple[int | None, ...]
     return grid, f'xnumel={xnumel}, XBLOCK={xblock}'
 
 
+def infer_row_reduction_grid(ttir: str, scalar_launches: list[tuple[int | None, ...]]) -> tuple[int | None, str]:
+    """Infer Grid1D for a static, single-row persistent reduction specialization.
+
+    This is a launch-geometry inference, not a proof of memory or reduction
+    legality. The downstream passes must still prove those properties.
+    Refuse other TTIR forms rather than assume a launch configuration.
+    """
+    sig_data = get_sig_span(ttir)
+    if sig_data is None:
+        return None, 'cannot parse TTIR function signature'
+    kernel, start, end = sig_data
+    if not kernel.startswith('triton_per_'):
+        return None, 'not a persistent reduction kernel'
+    sig = ttir[start:end]
+
+    def scalar(name):
+        m = re.search(rf'%{name}\s*:\s*i(?:32|64)\b', sig)
+        if m is None or not scalar_launches:
+            return None
+        index = len(re.findall(r'%[\w.$]+\s*:', sig[:m.start()]))
+        values = {call[index] if index < len(call) else None for call in scalar_launches}
+        if len(values) != 1:
+            return None
+        value = next(iter(values))
+        return value if type(value) is int and value > 0 else None
+
+    xnumel, rnumel = scalar('xnumel'), scalar('r0_numel')
+    if xnumel is None or rnumel is None:
+        return None, 'missing or conflicting static launch dimensions'
+    body = ttir[end:]
+    if (re.findall(r'tt\.get_program_id\s+([xyz])\b', body) != ['x'] or
+            'tt.get_num_programs' in body or
+            not re.search(r'%xoffset\s*=\s*tt\.get_program_id\s+x\s*:', body)):
+        return None, 'expected one program ID directly indexing one row'
+    if not re.search(rf'%xmask\s*=\s*arith\.constant\s+{xnumel}\s*:', body):
+        return None, 'row bound does not match wrapper xnumel'
+    if not re.search(r'arith\.cmpi\s+slt,\s*%xoffset,\s*%xmask\s*:', body):
+        return None, 'missing row predicate'
+    m = re.search(r'%r0_index\s*=\s*tt\.make_range\s*\{end\s*=\s*(\d+)\s*:\s*i32,\s*start\s*=\s*0\s*:\s*i32\}', body)
+    if not m:
+        return None, 'missing static reduction range'
+    rblock = int(m.group(1))
+    if not (0 < rnumel <= rblock and rblock & (rblock - 1) == 0):
+        return None, 'unsupported reduction block'
+    if not re.search(rf'%r0_mask\s*=\s*arith\.constant\s+dense<{rnumel}>\s*:\s*tensor<1x{rblock}xi32>', body):
+        return None, 'missing matching reduction bound'
+    expanded = re.search(r'(%[\w.$]+)\s*=\s*tt\.expand_dims\s+%r0_index\s*\{axis\s*=\s*0\s*:\s*i32\}', body)
+    if expanded is None or not re.search(r'arith\.cmpi\s+slt,\s*' + re.escape(expanded.group(1)) + r',\s*%r0_mask\s*:', body):
+        return None, 'missing reduction lane predicate'
+    if re.findall(r'"tt\.reduce".*axis\s*=\s*(\d+)\s*:', body) != ['1']:
+        return None, 'expected a single axis-1 reduction'
+    return xnumel, f'row-reduction: xnumel={xnumel}, XBLOCK=1, r0_numel={rnumel}, RBLOCK={rblock}'
+
+
 def inject_grid(ttir: str, grid_x: int) -> tuple[str, str | None]:
     """Attach a static tts.grid function attribute to the TTIR function."""
     sig_data = get_sig_span(ttir)
@@ -361,7 +415,11 @@ def main() -> None:
             else:
                 outpath = ns.out_dir / inp.relative_to(ns.ttir_dir)
                 outpath.parent.mkdir(parents=True, exist_ok=True)
-                grid, grid_reason = infer_pointwise_grid(output, scan.launch_scalar_args.get(kernel, []))
+                scalar_launches = scan.launch_scalar_args.get(kernel, [])
+                if kernel.startswith('triton_per_'):
+                    grid, grid_reason = infer_row_reduction_grid(output, scalar_launches)
+                else:
+                    grid, grid_reason = infer_pointwise_grid(output, scalar_launches)
                 if grid is not None:
                     new_output, grid_error = inject_grid(output, grid)
                     if grid_error is None:
