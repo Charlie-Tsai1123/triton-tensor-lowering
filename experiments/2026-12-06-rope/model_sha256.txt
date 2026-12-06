@@ -1,0 +1,2 @@
+d108fdb6291d83cb41af5b4cdeefa9c032dd455b8ff5ae2951256594894dd1d8  results/rope_litert/direct/case_07/model.tflite
+d108fdb6291d83cb41af5b4cdeefa9c032dd455b8ff5ae2951256594894dd1d8  results/rope_litert/direct/case_15/model.tflite

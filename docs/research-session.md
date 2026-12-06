@@ -303,3 +303,46 @@ the original finite attention mask bias (-65504).
 
 Recover RoPE, masked gathers and permuted scatter
 for cases 07 and 15.
+
+## 11. Static Indexed Fusion and RoPE Recovery
+
+- Cases: 07 and 15.
+- XBLOCK: 1024 and 512.
+- Grid X: 112 and 224.
+- Formal StableHLO coverage: 10/20.
+- Cumulative conditional StableHLO coverage: 20/20.
+- Cumulative conditional numerical coverage: 20/20.
+- RoPE validation: 16 trials, 32 output tensors.
+- Compared elements: 3,670,016 per reference.
+- Elements outside tolerance: 0.
+- Maximum absolute error against GPU: 0.00390625.
+- Bit mismatches against GPU: 109,624.
+- Bit mismatches against NumPy: 106,068.
+- Identical LiteRT FlatBuffers across both tilings.
+- FlatBuffer size: 3,676,788 bytes.
+
+### Recovery
+
+- Bounded static index evaluation.
+- Masked gather bounds verification.
+- Scatter write uniqueness and layout permutation.
+- Two-output tensor recovery.
+
+### Backend legalization
+
+- FP16 gather via INT16 bitcast.
+- FP16 select widened before selection.
+
+### Limitations
+
+- Coverage concerns captured TTIR instances.
+- Alias and bounds contracts remain necessary.
+- GPU tile configurations were not independently forced.
+- Validation uses synthetic finite inputs.
+- Full numerical regression remains pending.
+- Full-model CPU and NPU execution remain unverified.
+
+### Next milestone
+
+Compress dense static index maps into structured tensor
+layout operations before full wrapper integration.

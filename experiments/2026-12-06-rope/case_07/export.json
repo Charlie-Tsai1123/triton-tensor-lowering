@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "case": "07",
+  "bytes": 3676788,
+  "original_sha256": "4869b1b1884a4179fd2c47130609814bbb55432bae3900882bdbb0e683cafd09",
+  "adapted_sha256": "6ee40742dc00e42e42abc6050174ef55122affb9c4c9504da43bb8b03d16a6f2",
+  "legalized_sha256": "caf0a96c077230fd8e4b06bf9c4a09501bcbf30714cc63f833db1edea6118611",
+  "model_sha256": "d108fdb6291d83cb41af5b4cdeefa9c032dd455b8ff5ae2951256594894dd1d8",
+  "output_args": [
+    3,
+    4
+  ],
+  "legalization": "five flat FP16 gathers via shared INT16 input bitcasts; four masked selects widened to FP32 before selection"
+}

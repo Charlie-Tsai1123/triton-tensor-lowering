@@ -1,0 +1,214 @@
+{
+  "case_07": {
+    "status": "PASS",
+    "grid": 112,
+    "tile": 1024,
+    "accesses": [
+      {
+        "kind": "load",
+        "arg": 0,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 114687,
+        "unique": 114688,
+        "index_sha256": "929471b61d0e256f01b2dea326dc032fb43e89c314b1ab5d2ad545ec7b7b8afb",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "load",
+        "arg": 1,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 31,
+        "unique": 32,
+        "index_sha256": "199e5d0a94d6b24141aebbb556d53447939f3313e9a982bd1d0de0777ec2df3a",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "load",
+        "arg": 2,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 16383,
+        "unique": 16384,
+        "index_sha256": "cb8a0a3f2816c88a4c29612bef09e7ed6fdedb0208862f2c76c6f58064e859f8",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "load",
+        "arg": 0,
+        "active": 57344,
+        "minimum": 32,
+        "maximum": 114687,
+        "unique": 57344,
+        "index_sha256": "d6e58c5d4790f65172860e523c23d8cb88503ab855bd5d86b911007bbd2a0055",
+        "mask_sha256": "32e1c53923354f4b6ba49af0ad7169d0fd16311792a313f3273d6d6d5e062743",
+        "inactive_oob": 32
+      },
+      {
+        "kind": "load",
+        "arg": 0,
+        "active": 57344,
+        "minimum": 0,
+        "maximum": 114655,
+        "unique": 57344,
+        "index_sha256": "26e78cd01ddd0988c675a4ddc1ef41d8d5be7419713132eff230b2384b5e9d61",
+        "mask_sha256": "94b7217cb09bd46794266c10f1f04f8133c1fb1a19a679fcadc01a712c4a6d7a",
+        "inactive_oob": 32
+      },
+      {
+        "kind": "load",
+        "arg": 2,
+        "active": 57344,
+        "minimum": 32,
+        "maximum": 16383,
+        "unique": 8192,
+        "index_sha256": "7190679e4efc0fee650107ce4eb0e4c8bb10f998ee3109df8182fa9c2aeb901b",
+        "mask_sha256": "32e1c53923354f4b6ba49af0ad7169d0fd16311792a313f3273d6d6d5e062743",
+        "inactive_oob": 224
+      },
+      {
+        "kind": "load",
+        "arg": 2,
+        "active": 57344,
+        "minimum": 0,
+        "maximum": 16351,
+        "unique": 8192,
+        "index_sha256": "3596c8985c224b193dae85875d6e4d688b9848b7830a382bbb60c2550ffc545a",
+        "mask_sha256": "94b7217cb09bd46794266c10f1f04f8133c1fb1a19a679fcadc01a712c4a6d7a",
+        "inactive_oob": 224
+      },
+      {
+        "kind": "store",
+        "arg": 3,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 114687,
+        "unique": 114688,
+        "index_sha256": "945b7fdb6ebb61fc5be0234567f36edcc99d4cb05ba92d0bc783293db42897b3",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "store",
+        "arg": 4,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 114687,
+        "unique": 114688,
+        "index_sha256": "929471b61d0e256f01b2dea326dc032fb43e89c314b1ab5d2ad545ec7b7b8afb",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      }
+    ]
+  },
+  "case_15": {
+    "status": "PASS",
+    "grid": 224,
+    "tile": 512,
+    "accesses": [
+      {
+        "kind": "load",
+        "arg": 0,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 114687,
+        "unique": 114688,
+        "index_sha256": "929471b61d0e256f01b2dea326dc032fb43e89c314b1ab5d2ad545ec7b7b8afb",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "load",
+        "arg": 1,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 31,
+        "unique": 32,
+        "index_sha256": "199e5d0a94d6b24141aebbb556d53447939f3313e9a982bd1d0de0777ec2df3a",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "load",
+        "arg": 2,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 16383,
+        "unique": 16384,
+        "index_sha256": "cb8a0a3f2816c88a4c29612bef09e7ed6fdedb0208862f2c76c6f58064e859f8",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "load",
+        "arg": 0,
+        "active": 57344,
+        "minimum": 32,
+        "maximum": 114687,
+        "unique": 57344,
+        "index_sha256": "d6e58c5d4790f65172860e523c23d8cb88503ab855bd5d86b911007bbd2a0055",
+        "mask_sha256": "32e1c53923354f4b6ba49af0ad7169d0fd16311792a313f3273d6d6d5e062743",
+        "inactive_oob": 32
+      },
+      {
+        "kind": "load",
+        "arg": 0,
+        "active": 57344,
+        "minimum": 0,
+        "maximum": 114655,
+        "unique": 57344,
+        "index_sha256": "26e78cd01ddd0988c675a4ddc1ef41d8d5be7419713132eff230b2384b5e9d61",
+        "mask_sha256": "94b7217cb09bd46794266c10f1f04f8133c1fb1a19a679fcadc01a712c4a6d7a",
+        "inactive_oob": 32
+      },
+      {
+        "kind": "load",
+        "arg": 2,
+        "active": 57344,
+        "minimum": 32,
+        "maximum": 16383,
+        "unique": 8192,
+        "index_sha256": "7190679e4efc0fee650107ce4eb0e4c8bb10f998ee3109df8182fa9c2aeb901b",
+        "mask_sha256": "32e1c53923354f4b6ba49af0ad7169d0fd16311792a313f3273d6d6d5e062743",
+        "inactive_oob": 224
+      },
+      {
+        "kind": "load",
+        "arg": 2,
+        "active": 57344,
+        "minimum": 0,
+        "maximum": 16351,
+        "unique": 8192,
+        "index_sha256": "3596c8985c224b193dae85875d6e4d688b9848b7830a382bbb60c2550ffc545a",
+        "mask_sha256": "94b7217cb09bd46794266c10f1f04f8133c1fb1a19a679fcadc01a712c4a6d7a",
+        "inactive_oob": 224
+      },
+      {
+        "kind": "store",
+        "arg": 3,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 114687,
+        "unique": 114688,
+        "index_sha256": "945b7fdb6ebb61fc5be0234567f36edcc99d4cb05ba92d0bc783293db42897b3",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      },
+      {
+        "kind": "store",
+        "arg": 4,
+        "active": 114688,
+        "minimum": 0,
+        "maximum": 114687,
+        "unique": 114688,
+        "index_sha256": "929471b61d0e256f01b2dea326dc032fb43e89c314b1ab5d2ad545ec7b7b8afb",
+        "mask_sha256": "7a811075d90511bbe62e9c916e1853cd4f4e3fdee2e0eb7ed18b7f0d7fb6adca",
+        "inactive_oob": 0
+      }
+    ]
+  }
+}
