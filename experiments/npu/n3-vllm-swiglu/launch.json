@@ -1,0 +1,97 @@
+{
+  "kernel": "_swiglustep_and_mul_kernel",
+  "source_file": "/home/charlie-tsai/workspace/triton-tensor-lowering/.venv-vllm/lib/python3.12/site-packages/vllm/model_executor/layers/activation.py",
+  "source_file_sha256": "157cb7610fba4237350daf7ec3b58c34c7f3fb38de8ff7b9e55584a69ca475c3",
+  "kernel_source_sha256": "c795890f8c28c8a75405dc3052f624db15dfffb4ce86b0cb784f884e1d830d95",
+  "grid": [
+    16,
+    2,
+    1
+  ],
+  "arguments": [
+    {
+      "source_arg_index": 0,
+      "name": "o_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        16,
+        2048
+      ],
+      "strides": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float16",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 2,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 1,
+      "name": "o_stride",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 2048
+    },
+    {
+      "source_arg_index": 2,
+      "name": "x_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        16,
+        4096
+      ],
+      "strides": [
+        4096,
+        1
+      ],
+      "dtype": "torch.float16",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 2,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 3,
+      "name": "x_stride",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 4096
+    },
+    {
+      "source_arg_index": 4,
+      "name": "limit",
+      "constexpr": true,
+      "kind": "scalar",
+      "value": 7.0
+    },
+    {
+      "source_arg_index": 5,
+      "name": "d",
+      "constexpr": true,
+      "kind": "scalar",
+      "value": 2048
+    },
+    {
+      "source_arg_index": 6,
+      "name": "BLOCK_SIZE",
+      "constexpr": true,
+      "kind": "scalar",
+      "value": 1024
+    }
+  ],
+  "backend_options": {
+    "num_cpu_threads": 8
+  },
+  "host_contracts": {
+    "contiguous_nonempty_cpu_tensors": true,
+    "disjoint_tensor_byte_ranges_at_capture": true
+  },
+  "ttir_sha256": "5ab40265e1cbabb864bcdad47b41d1cbe09d1f463a47035a09f0ff97b6c0cf51",
+  "triton_version": "3.8.0"
+}

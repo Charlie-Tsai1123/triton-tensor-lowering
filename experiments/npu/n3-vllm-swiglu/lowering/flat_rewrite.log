@@ -1,0 +1,7 @@
+=== TileAccessAnalysis: 32 programs ===
+tts.load arg=2 tile=[1024] min=[0] max=[62464] instances=32
+tts.load arg=2 tile=[1024] min=[2048] max=[64512] instances=32
+tts.store arg=0 tile=[1024] min=[0] max=[31744] instances=32
+output arg=0 coverage=32768/32768
+PASS: full masks, in-bounds slices, disjoint full output writes (under host contracts); scalar steps=1664
+REWRITE: target-neutral tile function @_swiglustep_and_mul_kernel_tile (grid preserved; tile and coordinates returned)

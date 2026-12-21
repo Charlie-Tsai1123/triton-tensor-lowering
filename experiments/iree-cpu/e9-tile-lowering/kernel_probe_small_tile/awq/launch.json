@@ -1,0 +1,138 @@
+{
+  "kernel": "awq_dequantize_kernel",
+  "kernel_source_sha256": "d0fc8cda0276f85fd6e4fc705bb1b092ae5c39a6f7631f00c2eb0fbc53faed16",
+  "grid": [
+    8,
+    8,
+    1
+  ],
+  "arguments": [
+    {
+      "source_arg_index": 0,
+      "name": "qweight_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        256,
+        64
+      ],
+      "strides": [
+        64,
+        1
+      ],
+      "dtype": "torch.int32",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 4,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 1,
+      "name": "scales_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        8,
+        512
+      ],
+      "strides": [
+        512,
+        1
+      ],
+      "dtype": "torch.float16",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 2,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 2,
+      "name": "zeros_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        8,
+        64
+      ],
+      "strides": [
+        64,
+        1
+      ],
+      "dtype": "torch.int32",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 4,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 3,
+      "name": "group_size",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 32
+    },
+    {
+      "source_arg_index": 4,
+      "name": "result_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        256,
+        512
+      ],
+      "strides": [
+        512,
+        1
+      ],
+      "dtype": "torch.float16",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 2,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 5,
+      "name": "num_cols",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 64
+    },
+    {
+      "source_arg_index": 6,
+      "name": "num_rows",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 256
+    },
+    {
+      "source_arg_index": 7,
+      "name": "BLOCK_SIZE_X",
+      "constexpr": true,
+      "kind": "scalar",
+      "value": 8
+    },
+    {
+      "source_arg_index": 8,
+      "name": "BLOCK_SIZE_Y",
+      "constexpr": true,
+      "kind": "scalar",
+      "value": 32
+    }
+  ],
+  "backend_options": {
+    "num_cpu_threads": 8
+  },
+  "host_contracts": {
+    "contiguous_nonempty_cpu_tensors": true,
+    "disjoint_tensor_byte_ranges_at_capture": true
+  },
+  "source_file": "/home/charlie-tsai/workspace/triton-tensor-lowering/.venv-vllm/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/awq_triton.py",
+  "source_file_sha256": "7d11fdad7e630d2a90b5d99cad7c31b4fb501222b14d474f900266b6f5bfce78",
+  "function_ast_identical": true,
+  "ttir_sha256": "f1d737198dd3daf2ec99650e8d16aeb894fec35c79654e8089484a9f8c1f3156",
+  "triton_version": "3.8.0"
+}

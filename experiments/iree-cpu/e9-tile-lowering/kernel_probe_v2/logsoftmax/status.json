@@ -1,0 +1,6 @@
+{
+  "case": "logsoftmax",
+  "status": "FAIL",
+  "stage": "tile",
+  "error": "tile: exit 1; log=/home/charlie-tsai/workspace/triton-iree-study/e9-tile-lowering/kernel_probe_v2/logsoftmax/tile.log"
+}

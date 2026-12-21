@@ -1,0 +1,36 @@
+2026-12-21 23:28:59.596592: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-21 23:28:59.624028: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-21 23:29:00.405850: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+SavedModel export: PASS
+2026-12-21 23:29:00.706952: E tensorflow/core/util/util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+2026-12-21 23:29:00.715620: I external/local_xla/xla/service/service.cc:163] XLA service 0x78568c005a00 initialized for platform Host (this does not guarantee that XLA will be used). Devices:
+2026-12-21 23:29:00.715641: I external/local_xla/xla/service/service.cc:171]   StreamExecutor device (0): Host, Default Version
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797866940.739503   30722 device_compiler.h:196] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+saved_model pytorch {"max_abs": 0.0, "mean_abs": 0.0, "correct": true}
+saved_model triton_cpu {"max_abs": 0.0, "mean_abs": 0.0, "correct": true}
+W0000 00:00:1797866940.915124   30682 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1797866940.915143   30682 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+2026-12-21 23:29:00.915390: I tensorflow/cc/saved_model/reader.cc:83] Reading SavedModel from: export_n3_f32_slice/named_saved_model
+2026-12-21 23:29:00.915557: I tensorflow/cc/saved_model/reader.cc:52] Reading meta graph with tags { serve }
+2026-12-21 23:29:00.915563: I tensorflow/cc/saved_model/reader.cc:147] Reading SavedModel debug info (if present) from: export_n3_f32_slice/named_saved_model
+I0000 00:00:1797866940.916668   30682 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+2026-12-21 23:29:00.916879: I tensorflow/cc/saved_model/loader.cc:236] Restoring SavedModel bundle.
+2026-12-21 23:29:00.921219: I tensorflow/cc/saved_model/loader.cc:220] Running initialization op on SavedModel bundle at path: export_n3_f32_slice/named_saved_model
+2026-12-21 23:29:00.924672: I tensorflow/cc/saved_model/loader.cc:471] SavedModel load for tags { serve }; Status: success: OK. Took 9281 microseconds.
+2026-12-21 23:29:00.930610: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2026-12-21 23:29:00.966458: I tensorflow/compiler/mlir/lite/flatbuffer_export.cc:4150] Estimated count of arithmetic ops: 2.163 M  ops, equivalently 1.081 M  MACs
+TFLite BUILTINS export: PASS 3112 bytes
+/home/charlie-tsai/workspace/triton-tensor-lowering/.venv-stablehlo/lib/python3.12/site-packages/tensorflow/lite/python/interpreter.py:457: UserWarning:     Warning: tf.lite.Interpreter is deprecated and is scheduled for deletion in
+    TF 2.20. Please use the LiteRT interpreter from the ai_edge_litert package.
+    See the [migration guide](https://ai.google.dev/edge/litert/migration)
+    for details.
+    
+  warnings.warn(_INTERPRETER_DELETION_WARNING)
+Input: serving_default_x:0 [  16 4096] <class 'numpy.float16'>
+Output: StatefulPartitionedCall:0 [  16 2048] <class 'numpy.float16'>
+TFLite operations: ['CAST', 'SLICE', 'SLICE', 'LOGISTIC', 'MUL', 'MINIMUM', 'NOT_EQUAL', 'SELECT_V2', 'MAXIMUM', 'NOT_EQUAL', 'SELECT_V2', 'MINIMUM', 'NOT_EQUAL', 'SELECT_V2', 'MUL', 'CAST']
+tflite_cpu pytorch {"max_abs": 0.0009765625, "mean_abs": 3.1679519452154636e-08, "correct": true}
+tflite_cpu triton_cpu {"max_abs": 0.0009765625, "mean_abs": 3.1679519452154636e-08, "correct": true}
+Export and numerical validation: PASS

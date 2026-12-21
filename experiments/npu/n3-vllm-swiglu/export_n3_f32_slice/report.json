@@ -1,0 +1,60 @@
+{
+  "source_ir_sha256": "f0b8eeed8d8cf720da751dd2116b3bb83690934927ed67e601c4ccaafa9eba40",
+  "tensorflow": "2.20.0",
+  "validation": {
+    "saved_model": {
+      "pytorch": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "correct": true
+      },
+      "triton_cpu": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "correct": true
+      }
+    },
+    "tflite_cpu": {
+      "pytorch": {
+        "max_abs": 0.0009765625,
+        "mean_abs": 3.1679519452154636e-08,
+        "correct": true
+      },
+      "triton_cpu": {
+        "max_abs": 0.0009765625,
+        "mean_abs": 3.1679519452154636e-08,
+        "correct": true
+      }
+    }
+  },
+  "model_bytes": 3112,
+  "ops": [
+    "CAST",
+    "SLICE",
+    "SLICE",
+    "LOGISTIC",
+    "MUL",
+    "MINIMUM",
+    "NOT_EQUAL",
+    "SELECT_V2",
+    "MAXIMUM",
+    "NOT_EQUAL",
+    "SELECT_V2",
+    "MINIMUM",
+    "NOT_EQUAL",
+    "SELECT_V2",
+    "MUL",
+    "CAST"
+  ],
+  "input_name": "serving_default_x:0",
+  "input_shape": [
+    16,
+    4096
+  ],
+  "output_name": "StatefulPartitionedCall:0",
+  "output_shape": [
+    16,
+    2048
+  ],
+  "status": "PASS"
+}

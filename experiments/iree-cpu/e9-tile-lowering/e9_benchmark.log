@@ -1,0 +1,39 @@
+
+=== gemm_1024 ===
+Triton CPU batch means (ms): [13.32401, 11.761947, 11.207123]
+BM_scaled_mm/process_time/real_time_median       3.61 ms         27.2 ms            3 items_per_second=276.675/s
+Triton CPU 11.761947 ms | IREE 3.610000 ms | speedup 3.258x
+
+=== gemm_rect ===
+Triton CPU batch means (ms): [11.593335, 11.682085, 11.519926]
+BM_scaled_mm/process_time/real_time_median       3.99 ms         29.3 ms            3 items_per_second=250.353/s
+Triton CPU 11.593335 ms | IREE 3.990000 ms | speedup 2.906x
+
+=== gemm_small_k ===
+Triton CPU batch means (ms): [1.486011, 1.620395, 1.507542]
+BM_scaled_mm/process_time/real_time_median      0.498 ms         3.49 ms            3 items_per_second=2.00792k/s
+Triton CPU 1.507542 ms | IREE 0.498000 ms | speedup 3.027x
+
+=== gemm_tile64 ===
+Triton CPU batch means (ms): [1.435041, 1.433525, 1.350938]
+BM_scaled_mm/process_time/real_time_median      0.467 ms         3.47 ms            3 items_per_second=2.14037k/s
+Triton CPU 1.433525 ms | IREE 0.467000 ms | speedup 3.070x
+
+=== awq_large ===
+Triton CPU batch means (ms): [0.008946, 0.009085, 0.009136]
+BM_run_kernel/process_time/real_time_median      0.032 ms        0.173 ms            3 items_per_second=31.1782k/s
+Triton CPU 0.009085 ms | IREE 0.032000 ms | speedup 0.284x
+
+=== awq_small ===
+Triton CPU batch means (ms): [0.009487, 0.010058, 0.010527]
+BM_run_kernel/process_time/real_time_median      0.038 ms        0.210 ms            3 items_per_second=26.1351k/s
+Triton CPU 0.010058 ms | IREE 0.038000 ms | speedup 0.265x
+
+=== SUMMARY ===
+case,triton_cpu_ms,iree_ms,speedup,status
+gemm_1024,11.7619470453,3.61,3.258157076260388,PASS
+gemm_rect,11.5933346192,3.99,2.905597648922306,PASS
+gemm_small_k,1.50754168363,0.498,3.027192135803213,PASS
+gemm_tile64,1.43352454098,0.467,3.069645698029978,PASS
+awq_large,0.00908518228728,0.032,0.2839119464775,PASS
+awq_small,0.0100581568509,0.038,0.26468833818157894,PASS

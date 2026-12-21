@@ -55,3 +55,30 @@ compile_commands.json
 *.bak-*
 *.pre-*.py
 *.pre_*.py
+
+# Nested experiment environments and symlinks
+.venv*
+venv/
+
+# Experiment caches and backups
+/experiments/**/*cache*/
+/experiments/**/*backup*/
+*.bak_*
+/experiments/**/saved_model/
+/experiments/**/named_saved_model/
+
+# Generated compiler artifacts
+/experiments/**/*.vmfb
+/experiments/**/*.bc
+/experiments/**/*.ll
+/experiments/**/*.llir
+/experiments/**/*.ttcir
+/experiments/**/*.tttcir
+/experiments/**/*.asm
+/experiments/**/*.s
+/experiments/**/*.disasm
+/experiments/**/*.tflite
+
+# Generated archives
+/experiments/**/*.zip
+/experiments/**/*.tar.gz

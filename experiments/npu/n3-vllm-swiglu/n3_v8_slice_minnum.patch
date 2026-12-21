@@ -1,0 +1,129 @@
+diff --git a/stablehlo/tools/V8TensorToStablehlo.cpp b/stablehlo/tools/V8TensorToStablehlo.cpp
+--- a/stablehlo/tools/V8TensorToStablehlo.cpp
++++ b/stablehlo/tools/V8TensorToStablehlo.cpp
+@@ -137,6 +137,55 @@
+ };
+ 
+ 
++// Static, non-rank-reducing extract_slice. StableHLO uses exclusive end
++// indices rather than sizes. Reject dynamic, empty, rank-reduced or
++// out-of-bounds slices rather than guess at shape or indexing semantics.
++struct V8StaticSlicePattern : RewritePattern {
++  explicit V8StaticSlicePattern(MLIRContext *ctx)
++      : RewritePattern("tensor.extract_slice", 1, ctx) {}
++
++  LogicalResult matchAndRewrite(Operation *op,
++                                PatternRewriter &rewriter) const override {
++    if (op->getNumOperands() != 1 || op->getNumResults() != 1)
++      return failure();
++    auto src = dyn_cast<RankedTensorType>(op->getOperand(0).getType());
++    auto dst = dyn_cast<RankedTensorType>(op->getResult(0).getType());
++    auto offsets = op->getAttrOfType<DenseI64ArrayAttr>("static_offsets");
++    auto sizes = op->getAttrOfType<DenseI64ArrayAttr>("static_sizes");
++    auto strides = op->getAttrOfType<DenseI64ArrayAttr>("static_strides");
++    if (!src || !dst || !src.hasStaticShape() || !dst.hasStaticShape() ||
++        src.getEncoding() || dst.getEncoding() ||
++        src.getRank() != dst.getRank() ||
++        src.getElementType() != dst.getElementType() ||
++        !offsets || !sizes || !strides ||
++        offsets.size() != src.getRank() || sizes.size() != src.getRank() ||
++        strides.size() != src.getRank())
++      return failure();
++
++    SmallVector<int64_t> limits;
++    for (int64_t i = 0; i < src.getRank(); ++i) {
++      int64_t offset = offsets[i], size = sizes[i], stride = strides[i];
++      int64_t extent = src.getDimSize(i);
++      if (offset < 0 || offset >= extent || size <= 0 || stride <= 0 ||
++          size != dst.getDimSize(i))
++        return failure();
++      // Check before multiplication to avoid signed integer overflow.
++      if (size - 1 > (extent - 1 - offset) / stride)
++        return failure();
++      limits.push_back(offset + (size - 1) * stride + 1);
++    }
++
++    OperationState state(op->getLoc(), "stablehlo.slice");
++    state.addOperands({op->getOperand(0)});
++    state.addTypes({dst});
++    state.addAttribute("start_indices", offsets);
++    state.addAttribute("limit_indices", rewriter.getDenseI64ArrayAttr(limits));
++    state.addAttribute("strides", strides);
++    rewriter.replaceOp(op, rewriter.create(state)->getResults());
++    return success();
++  }
++};
++
+ // Lower only fully overwritten, static identity-indexed pointwise tensors.
+ // A destination that is read by the scalar region is intentionally rejected.
+ struct V8ElementwisePattern : RewritePattern {
+@@ -204,6 +253,7 @@
+     StringRef target;
+     unsigned arity = 1;
+     Attribute comparisonDirection, comparisonType;
++    bool numberMinMax = name == "arith.minnumf" || name == "arith.maxnumf";
+     if (name == "arith.cmpi") {
+       arity = 2;
+       auto pred = cast<arith::CmpIOp>(&scalar).getPredicate();
+@@ -231,6 +281,8 @@
+       else if (name == "arith.subf") target = "stablehlo.subtract";
+       else if (name == "arith.mulf") target = "stablehlo.multiply";
+       else if (name == "arith.divf") target = "stablehlo.divide";
++      else if (name == "arith.minnumf") target = "stablehlo.minimum";
++      else if (name == "arith.maxnumf") target = "stablehlo.maximum";
+       else return failure();
+     }
+     // Do not discard non-default rounding or fast-math settings.
+@@ -257,6 +309,43 @@
+         return failure();
+       inputs.push_back(op->getOperand(arg.getArgNumber()));
+     }
++    // minnumf/maxnumf ignore a single NaN, unlike StableHLO min/max.
++    // Reuse the same semantic expansion as V8ReductionPattern.
++    if (numberMinMax) {
++      if (!isa<FloatType>(dst.getElementType()) ||
++          inputs[0].getType() != dst || inputs[1].getType() != dst)
++        return failure();
++      Location loc = op->getLoc();
++      auto predTy = RankedTensorType::get(dst.getShape(), rewriter.getI1Type());
++      auto isNan = [&](Value value) {
++        OperationState cmp(loc, "stablehlo.compare");
++        cmp.addOperands({value, value});
++        cmp.addTypes({predTy});
++        cmp.addAttribute("comparison_direction",
++            stablehlo::ComparisonDirectionAttr::get(
++                rewriter.getContext(), stablehlo::ComparisonDirection::NE));
++        cmp.addAttribute("compare_type",
++            stablehlo::ComparisonTypeAttr::get(
++                rewriter.getContext(), stablehlo::ComparisonType::FLOAT));
++        return rewriter.create(cmp)->getResult(0);
++      };
++      auto select = [&](Value pred, Value a, Value b) {
++        OperationState sel(loc, "stablehlo.select");
++        sel.addOperands({pred, a, b});
++        sel.addTypes({dst});
++        return rewriter.create(sel)->getResult(0);
++      };
++      Value lhs = inputs[0], rhs = inputs[1];
++      OperationState minmax(loc, target);
++      minmax.addOperands({lhs, rhs});
++      minmax.addTypes({dst});
++      Value result = rewriter.create(minmax)->getResult(0);
++      result = select(isNan(rhs), lhs, result);
++      result = select(isNan(lhs), rhs, result);
++      rewriter.replaceOp(op, ValueRange{result});
++      return success();
++    }
++
+     OperationState state(op->getLoc(), target);
+     state.addOperands(inputs);
+     state.addTypes({dst});
+@@ -476,7 +565,7 @@
+ 
+   void runOnOperation() override {
+     RewritePatternSet patterns(&getContext());
+-    patterns.add<V8Pattern, V8ElementwisePattern, V8ReductionPattern, V8EmbeddingGatherPattern, V8StaticFlatGatherPattern, V8TensorSelectPattern>(&getContext());
++    patterns.add<V8Pattern, V8StaticSlicePattern, V8ElementwisePattern, V8ReductionPattern, V8EmbeddingGatherPattern, V8StaticFlatGatherPattern, V8TensorSelectPattern>(&getContext());
+ 
+     if (failed(applyPatternsGreedily(
+             getOperation(), std::move(patterns)))) {

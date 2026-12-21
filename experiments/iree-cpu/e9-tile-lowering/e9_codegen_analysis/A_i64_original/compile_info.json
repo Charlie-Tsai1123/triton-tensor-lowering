@@ -1,0 +1,32 @@
+{
+  "source_sha256": "4c88aba060c85cb8d174039549518422455bfd9322e3159e82ea5ee4a8de8180",
+  "triton_version": "3.8.0",
+  "asm_keys": [
+    "source",
+    "ttir",
+    "ttcir",
+    "tttcir",
+    "llir",
+    "asm",
+    "so"
+  ],
+  "metadata": "KernelMetadata(allow_fp8e4b15=True, allow_fp8e4nv=True, allowed_dot_input_precisions=['ieee', 'tf32', 'tf32x3'], assume_in_bounds=False, backend_name='cpu', cluster_dims=[1, 1, 1], debug=False, deprecated_fp8_dot_operand_dtypes=[], deprecated_fp8_dtypes=[], enable_fast_math=True, enable_fp_fusion=True, extern_libs=[], hash='582049c371bba925bb6cb51b91ebac54e711b1c1908d6e52307e41327c53e25b', instrumentation_mode='', launch_cooperative_grid=False, max_num_imprecise_acc_default=0, name='scaled_mm_kernel', num_cpu_threads=8, num_ctas=0, num_stages=0, num_warps=0, sanitize_overflow=False, shared=0, supported_fp8_dtypes=['fp8e4nv', 'fp8e5', 'fp8e5b16'], target=GPUTarget(backend='cpu', arch='x86_64', warp_size=0), threads_per_warp=1, triton_version='3.8.0', ukernels=None, vec_lib='libsleef')",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "launch": [
+    256,
+    1,
+    1
+  ],
+  "options": {
+    "num_cpu_threads": 8
+  }
+}

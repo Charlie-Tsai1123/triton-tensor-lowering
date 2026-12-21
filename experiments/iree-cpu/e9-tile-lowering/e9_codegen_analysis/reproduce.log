@@ -1,0 +1,32 @@
+Verified D AST matches two edits to A
+A_i64_original  ['source', 'ttir', 'ttcir', 'tttcir', 'llir', 'asm', 'so']
+max_error= 0.0 batch_ms= [7.721811999992776, 7.827681599995301, 7.974185600002015, 7.744322107688417, 7.692384630774121]
+MEDIAN_MS=7.74432210769
+
+B_i32_original  ['source', 'ttir', 'ttcir', 'tttcir', 'llir', 'asm', 'so']
+max_error= 0.0 batch_ms= [8.644986793663678, 8.435693269838959, 8.49707225396352, 8.293639555559489, 8.084059777776554]
+MEDIAN_MS=8.43569326984
+
+C_i64_1dscale  ['source', 'ttir', 'ttcir', 'tttcir', 'llir', 'asm', 'so']
+max_error= 0.0 batch_ms= [10.976860956539578, 10.995401391305084, 11.096467130439281, 11.096568847832437, 10.945222891302326]
+MEDIAN_MS=10.9954013913
+
+D_i32_1dscale  ['source', 'ttir', 'ttcir', 'tttcir', 'llir', 'asm', 'so']
+max_error= 0.0 batch_ms= [11.437684644442925, 11.239625866680095, 11.189414511116208, 11.262812266654187, 11.371936377771716]
+MEDIAN_MS=11.2628122667
+
+E_tile correct, max_error= 1.9073486e-06
+BM_scaled_mm/process_time/real_time_median       3.34 ms         26.4 ms            3 items_per_second=299.796/s
+W_whole_off correct, max_error= 1.9073486e-06
+BM_scaled_mm/process_time/real_time_median       3.68 ms         27.9 ms            3 items_per_second=271.59/s
+W_whole_on correct, max_error= 1.9073486e-06
+BM_scaled_mm/process_time/real_time_median       1.01 ms         7.61 ms            3 items_per_second=993.741/s
+case,median_ms
+A_i64_original,7.74432210769
+B_i32_original,8.43569326984
+C_i64_1dscale,10.9954013913
+D_i32_1dscale,11.2628122667
+E_tile,3.34
+W_whole_off,3.68
+W_whole_on,1.01
+

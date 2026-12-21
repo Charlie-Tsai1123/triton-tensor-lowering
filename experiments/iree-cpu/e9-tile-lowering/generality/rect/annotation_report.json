@@ -1,0 +1,96 @@
+{
+  "kernel": "scaled_mm_kernel",
+  "grid": [
+    256,
+    1,
+    1
+  ],
+  "argument_mapping": [
+    {
+      "ttir_arg_index": 0,
+      "source_arg_index": 0,
+      "name": "a_ptr",
+      "type": "!tt.ptr<i8>"
+    },
+    {
+      "ttir_arg_index": 1,
+      "source_arg_index": 1,
+      "name": "b_ptr",
+      "type": "!tt.ptr<i8>"
+    },
+    {
+      "ttir_arg_index": 2,
+      "source_arg_index": 2,
+      "name": "scale_a_ptr",
+      "type": "!tt.ptr<f32>"
+    },
+    {
+      "ttir_arg_index": 3,
+      "source_arg_index": 3,
+      "name": "scale_b_ptr",
+      "type": "!tt.ptr<f32>"
+    },
+    {
+      "ttir_arg_index": 4,
+      "source_arg_index": 4,
+      "name": "c_ptr",
+      "type": "!tt.ptr<f32>"
+    },
+    {
+      "ttir_arg_index": 5,
+      "source_arg_index": 5,
+      "name": "bias_ptr",
+      "type": "!tt.ptr<f32>"
+    },
+    {
+      "ttir_arg_index": 6,
+      "source_arg_index": 6,
+      "name": "M",
+      "type": "i32"
+    },
+    {
+      "ttir_arg_index": 7,
+      "source_arg_index": 7,
+      "name": "N",
+      "type": "i32"
+    },
+    {
+      "ttir_arg_index": 8,
+      "source_arg_index": 8,
+      "name": "K",
+      "type": "i32"
+    },
+    {
+      "ttir_arg_index": 9,
+      "source_arg_index": 9,
+      "name": "stride_am",
+      "type": "i32"
+    },
+    {
+      "ttir_arg_index": 10,
+      "source_arg_index": 11,
+      "name": "stride_bk",
+      "type": "i32"
+    },
+    {
+      "ttir_arg_index": 11,
+      "source_arg_index": 13,
+      "name": "stride_cm",
+      "type": "i32"
+    }
+  ],
+  "omitted_unit_scalars": [
+    "stride_ak",
+    "stride_bn",
+    "stride_cn"
+  ],
+  "nonnull_arg": 5,
+  "specialized_scalars": {
+    "%M": 512,
+    "%N": 2048,
+    "%K": 1024,
+    "%stride_am": 1024,
+    "%stride_bk": 2048,
+    "%stride_cm": 2048
+  }
+}

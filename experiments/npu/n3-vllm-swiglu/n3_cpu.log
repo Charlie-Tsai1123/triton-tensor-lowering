@@ -1,0 +1,256 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [10]
+INFO: Num threads: [4]
+INFO: Min warmup runs: [3]
+INFO: Graph: [/data/local/tmp/triton_npu/n3_swiglu/model.tflite]
+INFO: Signature to run: []
+INFO: Input layers: [x]
+INFO: Input shapes: [16,4096]
+INFO: Input value files: [x:/data/local/tmp/triton_npu/n3_swiglu/x.bin]
+INFO: Enable op profiling: [1]
+INFO: Print pre-invoke interpreter state: [1]
+INFO: File path to export outputs layer to: [/data/local/tmp/triton_npu/n3_swiglu/cpu.bin]
+INFO: #threads used for CPU inference: [4]
+INFO: Use NNAPI: [0]
+INFO: Use xnnpack: [0]
+INFO: Loaded model /data/local/tmp/triton_npu/n3_swiglu/model.tflite
+INFO: Initialized TensorFlow Lite runtime.
+WARN: Tensor # 0 is named serving_default_x:0 but flags call it x
+INFO: The input model file size (MB): 0.003112
+INFO: Initialized session in 0.994ms.
+INFO: 
+====Printing out TfLite interpreter pre-invoke state begins====
+Interpreter has 1 subgraphs.
+
+-----------Subgraph-0 has 22 tensors and 16 nodes------------
+1 Inputs: [0] -> 131072B (0.12MB)
+1 Outputs: [21] -> 65536B (0.06MB)
+
+Tensor  ID Name                      Type            AllocType          Size (Bytes/MB)    Shape      MemAddr-Offset  
+Tensor   0 serving_default_x:0       kTfLiteFloat16  kTfLiteArenaRw     131072   / 0.12 [16,4096] [0, 131072)
+Tensor   1 arith.constant            kTfLiteInt32    kTfLiteMmapRo      8        / 0.00 [2] [80, 88)
+Tensor   2 arith.constant1           kTfLiteInt32    kTfLiteMmapRo      8        / 0.00 [2] [52, 60)
+Tensor   3 arith.constant2           kTfLiteInt32    kTfLiteMmapRo      8        / 0.00 [2] [32, 40)
+Tensor   4 arith.constant3           kTfLiteFloat32  kTfLiteMmapRo      4        / 0.00 (null) [16, 20)
+Tensor   5 arith.constant4           kTfLiteFloat32  kTfLiteMmapRo      4        / 0.00 (null) [0, 4)
+Tensor   6 tfl.cast                  kTfLiteFloat32  kTfLiteArenaRw     262144   / 0.25 [16,4096] [131072, 393216)
+Tensor   7 tfl.slice                 kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [393216, 524288)
+Tensor   8 tfl.slice1                kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [524288, 655360)
+Tensor   9 tfl.logistic              kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [131072, 262144)
+Tensor  10 tfl.mul                   kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [131072, 262144)
+Tensor  11 tfl.minimum               kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [262144, 393216)
+Tensor  12 tfl.not_equal             kTfLiteBool     kTfLiteArenaRw     32768    / 0.03 [16,2048] [393216, 425984)
+Tensor  13 tfl.select_v2             kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [131072, 262144)
+Tensor  14 tfl.maximum               kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [262144, 393216)
+Tensor  15 tfl.not_equal1            kTfLiteBool     kTfLiteArenaRw     32768    / 0.03 [16,2048] [655360, 688128)
+Tensor  16 tfl.select_v21            kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [393216, 524288)
+Tensor  17 tfl.minimum1              kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [262144, 393216)
+Tensor  18 tfl.not_equal2            kTfLiteBool     kTfLiteArenaRw     32768    / 0.03 [16,2048] [524288, 557056)
+Tensor  19 tfl.select_v22            kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [393216, 524288)
+Tensor  20 tfl.mul1                  kTfLiteFloat32  kTfLiteArenaRw     131072   / 0.12 [16,2048] [131072, 262144)
+Tensor  21 StatefulPartitionedCall:0 kTfLiteFloat16  kTfLiteArenaRw     65536    / 0.06 [16,2048] [262144, 327680)
+
+kTfLiteArenaRw Info: 
+Tensor 6 has the max size 262144 bytes (0.250 MB).
+This memory arena is estimated as[0xb400007c68f56fc0, 0xb400007c68eaefc0), taking 688128 bytes (0.656 MB).
+One possible set of tensors that have non-overlapping memory spaces with each other, and they take up the whole arena:
+Tensor 0 -> 6 -> 7 -> 8 -> 15.
+
+kTfLiteArenaRwPersistent Info: not holding any allocation.
+
+kTfLiteMmapRo Info: 
+Tensor 1 has the max size 8 bytes (0.000 MB).
+This memory arena is estimated as[0x7f0368d28c, 0x7f0368d234), taking 88 bytes (0.000 MB).
+One possible set of tensors that have non-overlapping memory spaces with each other, and they take up the whole arena:
+Tensor 5 -> 4 -> 3 -> 2 -> 1.
+
+kTfLiteDynamic Info: not holding any allocation.
+
+=== Beginning of kTfLiteArenaRw Dump: ===
+Total size is 688128 bytes (0.656 MB), holding 15 tensors.
+tensor 0: life_span: node [0, 15], size:  131072 bytes (0.125 MB).
+tensor 6: life_span: node [0, 2], size:  262144 bytes (0.250 MB).
+tensor 9: life_span: node [3, 6], size:  131072 bytes (0.125 MB).
+tensor 13: life_span: node [7, 15], size:  131072 bytes (0.125 MB).
+tensor 11: life_span: node [5, 7], size:  131072 bytes (0.125 MB).
+tensor 14: life_span: node [8, 10], size:  131072 bytes (0.125 MB).
+tensor 17: life_span: node [11, 13], size:  131072 bytes (0.125 MB).
+tensor 21: life_span: node [15, 15], size:  65536 bytes (0.062 MB).
+tensor 7: life_span: node [1, 4], size:  131072 bytes (0.125 MB).
+tensor 16: life_span: node [10, 12], size:  131072 bytes (0.125 MB).
+tensor 19: life_span: node [13, 14], size:  131072 bytes (0.125 MB).
+tensor 12: life_span: node [6, 7], size:  32768 bytes (0.031 MB).
+tensor 8: life_span: node [2, 9], size:  131072 bytes (0.125 MB).
+tensor 18: life_span: node [12, 13], size:  32768 bytes (0.031 MB).
+tensor 15: life_span: node [9, 10], size:  32768 bytes (0.031 MB).
+1 tensors are of same max size (262144 B (0.250 MB)): [6]
+Per-layer-info in the order of op execution:
+Node 0: 393216 bytes (0.375 MB), utilization rate: 57.143%, 2 live tensors: [0,6]
+Node 1: 524288 bytes (0.500 MB), utilization rate: 76.190%, 3 live tensors: [0,6,7]
+Node 2: 655360 bytes (0.625 MB), utilization rate: 95.238%, 4 live tensors: [0,6-8]
+Node 3: 524288 bytes (0.500 MB), utilization rate: 76.190%, 4 live tensors: [0,7-9]
+Node 4: 524288 bytes (0.500 MB), utilization rate: 76.190%, 4 live tensors: [0,7-9]
+Node 5: 524288 bytes (0.500 MB), utilization rate: 76.190%, 4 live tensors: [0,8,9,11]
+Node 6: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,8,9,11,12]
+Node 7: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,8,11-13]
+Node 8: 524288 bytes (0.500 MB), utilization rate: 76.190%, 4 live tensors: [0,8,13,14]
+Node 9: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,8,13-15]
+Node 10: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,13-16]
+Node 11: 524288 bytes (0.500 MB), utilization rate: 76.190%, 4 live tensors: [0,13,16,17]
+Node 12: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,13,16-18]
+Node 13: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,13,17-19]
+Node 14: 393216 bytes (0.375 MB), utilization rate: 57.143%, 3 live tensors: [0,13,19]
+Node 15: 327680 bytes (0.312 MB), utilization rate: 47.619%, 3 live tensors: [0,13,21]
+
+Top 5 memory-consuming layers:
+Node 2: 655360 bytes (0.625 MB), utilization rate: 95.238%, 4 live tensors: [0,6-8]
+Node 9: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,8,13-15]
+Node 10: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,13-16]
+Node 12: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,13,16-18]
+Node 13: 557056 bytes (0.531 MB), utilization rate: 80.952%, 5 live tensors: [0,13,17-19]
+
+===End of kTfLiteArenaRw Dump: ===
+
+Node   0 Operator Builtin Code  53 CAST (not delegated)
+  1 Input Tensors:[0] -> 131072B (0.12MB)
+  1 Output Tensors:[6] -> 262144B (0.25MB)
+Node   1 Operator Builtin Code  65 SLICE (not delegated)
+  3 Input Tensors:[6,3,2] -> 262160B (0.25MB)
+  1 Output Tensors:[7] -> 131072B (0.12MB)
+Node   2 Operator Builtin Code  65 SLICE (not delegated)
+  3 Input Tensors:[6,1,2] -> 262160B (0.25MB)
+  1 Output Tensors:[8] -> 131072B (0.12MB)
+Node   3 Operator Builtin Code  14 LOGISTIC (not delegated)
+  1 Input Tensors:[7] -> 131072B (0.12MB)
+  1 Output Tensors:[9] -> 131072B (0.12MB)
+Node   4 Operator Builtin Code  18 MUL (not delegated)
+  2 Input Tensors:[9,7] -> 262144B (0.25MB)
+  1 Output Tensors:[10] -> 131072B (0.12MB)
+Node   5 Operator Builtin Code  57 MINIMUM (not delegated)
+  2 Input Tensors:[10,4] -> 131076B (0.13MB)
+  1 Output Tensors:[11] -> 131072B (0.12MB)
+Node   6 Operator Builtin Code  72 NOT_EQUAL (not delegated)
+  2 Input Tensors:[10,10] -> 262144B (0.25MB)
+  1 Output Tensors:[12] -> 32768B (0.03MB)
+Node   7 Operator Builtin Code 123 SELECT_V2 (not delegated)
+  3 Input Tensors:[12,4,11] -> 163844B (0.16MB)
+  1 Output Tensors:[13] -> 131072B (0.12MB)
+Node   8 Operator Builtin Code  55 MAXIMUM (not delegated)
+  2 Input Tensors:[8,5] -> 131076B (0.13MB)
+  1 Output Tensors:[14] -> 131072B (0.12MB)
+Node   9 Operator Builtin Code  72 NOT_EQUAL (not delegated)
+  2 Input Tensors:[8,8] -> 262144B (0.25MB)
+  1 Output Tensors:[15] -> 32768B (0.03MB)
+Node  10 Operator Builtin Code 123 SELECT_V2 (not delegated)
+  3 Input Tensors:[15,5,14] -> 163844B (0.16MB)
+  1 Output Tensors:[16] -> 131072B (0.12MB)
+Node  11 Operator Builtin Code  57 MINIMUM (not delegated)
+  2 Input Tensors:[16,4] -> 131076B (0.13MB)
+  1 Output Tensors:[17] -> 131072B (0.12MB)
+Node  12 Operator Builtin Code  72 NOT_EQUAL (not delegated)
+  2 Input Tensors:[16,16] -> 262144B (0.25MB)
+  1 Output Tensors:[18] -> 32768B (0.03MB)
+Node  13 Operator Builtin Code 123 SELECT_V2 (not delegated)
+  3 Input Tensors:[18,4,17] -> 163844B (0.16MB)
+  1 Output Tensors:[19] -> 131072B (0.12MB)
+Node  14 Operator Builtin Code  18 MUL (not delegated)
+  2 Input Tensors:[13,19] -> 262144B (0.25MB)
+  1 Output Tensors:[20] -> 131072B (0.12MB)
+Node  15 Operator Builtin Code  53 CAST (not delegated)
+  1 Input Tensors:[20] -> 131072B (0.12MB)
+  1 Output Tensors:[21] -> 65536B (0.06MB)
+
+Execution plan as the list of 16 nodes invoked in-order: [0-15]
+--------------Subgraph-0 dump has completed--------------
+
+--------------Memory Arena Status Start--------------
+Total memory usage: 688128 bytes (0.656 MB)
+- Total arena memory usage: 688128 bytes (0.656 MB)
+- Total dynamic memory usage: 0 bytes (0.000 MB)
+
+Subgraph#0   Arena (Normal)         688128 (100.00%)
+--------------Memory Arena Status End--------------
+
+INFO: ====Printing out TfLite interpreter pre-invoke state ends====
+
+INFO: Running benchmark for at least 3 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=556 first=1116 curr=880 min=876 max=1508 avg=887.083 std=32 p5=878 median=881 p95=899
+
+INFO: Running benchmark for at least 10 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=1087 first=937 curr=890 min=884 max=937 avg=894.299 std=7 p5=887 median=891 p95=910
+
+INFO: Inference timings in us: Init: 994, First inference: 1116, Warmup (avg): 887.083, Inference (avg): 894.299
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=2.66016 overall=3.77344
+INFO: Profiling Info for Benchmark Initialization:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	    0.086	    0.086	100.000%	100.000%	     0.000	        1	AllocateTensors/0
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                         AllocateTensors	    0.086	    0.086	100.000%	100.000%	     0.000	        1	AllocateTensors/0
+
+Number of nodes executed: 1
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                         AllocateTensors	        1	     0.086	   100.000%	   100.000%	     0.000	        1
+
+Timings (microseconds): count=1 curr=86
+Memory (bytes): count=0
+1 nodes observed
+
+
+
+INFO: Operator-wise Profiling Info for Regular Benchmark Runs:
+============================== Run Order ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                                    CAST	    0.058	    0.054	  6.130%	  6.130%	     0.000	        1	[tfl.cast]:0
+	                                   SLICE	    0.016	    0.013	  1.508%	  7.638%	     0.000	        1	[tfl.slice]:1
+	                                   SLICE	    0.014	    0.013	  1.497%	  9.135%	     0.000	        1	[tfl.slice1]:2
+	                                LOGISTIC	    0.061	    0.059	  6.683%	 15.818%	     0.000	        1	[tfl.logistic]:3
+	                                     MUL	    0.011	    0.008	  0.909%	 16.727%	     0.000	        1	[tfl.mul]:4
+	                                 MINIMUM	    0.193	    0.191	 21.461%	 38.188%	     0.000	        1	[tfl.minimum]:5
+	                               NOT_EQUAL	    0.011	    0.010	  1.129%	 39.317%	     0.000	        1	[tfl.not_equal]:6
+	                               SELECT_V2	    0.032	    0.029	  3.219%	 42.535%	     0.000	        1	[tfl.select_v2]:7
+	                                 MAXIMUM	    0.192	    0.190	 21.436%	 63.972%	     0.000	        1	[tfl.maximum]:8
+	                               NOT_EQUAL	    0.012	    0.010	  1.130%	 65.102%	     0.000	        1	[tfl.not_equal1]:9
+	                               SELECT_V2	    0.028	    0.028	  3.186%	 68.288%	     0.000	        1	[tfl.select_v21]:10
+	                                 MINIMUM	    0.191	    0.190	 21.406%	 89.694%	     0.000	        1	[tfl.minimum1]:11
+	                               NOT_EQUAL	    0.010	    0.010	  1.119%	 90.813%	     0.000	        1	[tfl.not_equal2]:12
+	                               SELECT_V2	    0.028	    0.028	  3.188%	 94.001%	     0.000	        1	[tfl.select_v22]:13
+	                                     MUL	    0.011	    0.009	  0.977%	 94.977%	     0.000	        1	[tfl.mul1]:14
+	                                    CAST	    0.046	    0.045	  5.023%	100.000%	     0.000	        1	[StatefulPartitionedCall:0]:15
+
+============================== Top by Computation Time ==============================
+	                             [node type]	  [first]	 [avg ms]	     [%]	  [cdf%]	  [mem KB]	[times called]	[Name]
+	                                 MINIMUM	    0.193	    0.191	 21.461%	 21.461%	     0.000	        1	[tfl.minimum]:5
+	                                 MAXIMUM	    0.192	    0.190	 21.436%	 42.897%	     0.000	        1	[tfl.maximum]:8
+	                                 MINIMUM	    0.191	    0.190	 21.406%	 64.303%	     0.000	        1	[tfl.minimum1]:11
+	                                LOGISTIC	    0.061	    0.059	  6.683%	 70.986%	     0.000	        1	[tfl.logistic]:3
+	                                    CAST	    0.058	    0.054	  6.130%	 77.116%	     0.000	        1	[tfl.cast]:0
+	                                    CAST	    0.046	    0.045	  5.023%	 82.139%	     0.000	        1	[StatefulPartitionedCall:0]:15
+	                               SELECT_V2	    0.032	    0.029	  3.219%	 85.357%	     0.000	        1	[tfl.select_v2]:7
+	                               SELECT_V2	    0.028	    0.028	  3.188%	 88.545%	     0.000	        1	[tfl.select_v22]:13
+	                               SELECT_V2	    0.028	    0.028	  3.186%	 91.731%	     0.000	        1	[tfl.select_v21]:10
+	                                   SLICE	    0.016	    0.013	  1.508%	 93.239%	     0.000	        1	[tfl.slice]:1
+
+Number of nodes executed: 16
+============================== Summary by node type ==============================
+	                             [Node type]	  [count]	  [avg ms]	    [avg %]	    [cdf %]	  [mem KB]	[times called]
+	                                 MINIMUM	        2	     0.380	    43.084%	    43.084%	     0.000	        2
+	                                 MAXIMUM	        1	     0.190	    21.542%	    64.626%	     0.000	        1
+	                                    CAST	        2	     0.098	    11.111%	    75.737%	     0.000	        2
+	                               SELECT_V2	        3	     0.084	     9.524%	    85.261%	     0.000	        3
+	                                LOGISTIC	        1	     0.059	     6.689%	    91.950%	     0.000	        1
+	                               NOT_EQUAL	        3	     0.029	     3.288%	    95.238%	     0.000	        3
+	                                   SLICE	        2	     0.026	     2.948%	    98.186%	     0.000	        2
+	                                     MUL	        2	     0.016	     1.814%	   100.000%	     0.000	        2
+
+Timings (microseconds): count=1087 first=914 curr=883 min=877 max=920 avg=887.759 std=6
+Memory (bytes): count=0
+16 nodes observed
+
+
+

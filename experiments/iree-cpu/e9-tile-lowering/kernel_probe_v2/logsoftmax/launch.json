@@ -1,0 +1,91 @@
+{
+  "kernel": "_log_softmax_kernel",
+  "kernel_source_sha256": "5a42fe942f5e1e5dee41400a608622517c1780a79f4152aaffb0e25affbda3b5",
+  "grid": [
+    64,
+    1,
+    1
+  ],
+  "arguments": [
+    {
+      "source_arg_index": 0,
+      "name": "input_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        64,
+        2048
+      ],
+      "strides": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 4,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 1,
+      "name": "output_ptr",
+      "constexpr": false,
+      "kind": "tensor",
+      "shape": [
+        64,
+        2048
+      ],
+      "strides": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "device": "cpu",
+      "storage_offset": 0,
+      "element_bytes": 4,
+      "nonnull": true,
+      "contiguous": true
+    },
+    {
+      "source_arg_index": 2,
+      "name": "input_row_stride",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 2048
+    },
+    {
+      "source_arg_index": 3,
+      "name": "output_row_stride",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 2048
+    },
+    {
+      "source_arg_index": 4,
+      "name": "n_cols",
+      "constexpr": false,
+      "kind": "scalar",
+      "value": 2048
+    },
+    {
+      "source_arg_index": 5,
+      "name": "BLOCK_SIZE",
+      "constexpr": true,
+      "kind": "scalar",
+      "value": 1024
+    }
+  ],
+  "backend_options": {
+    "num_cpu_threads": 8
+  },
+  "host_contracts": {
+    "contiguous_nonempty_cpu_tensors": true,
+    "disjoint_tensor_byte_ranges_at_capture": true
+  },
+  "source_file": "/home/charlie-tsai/workspace/triton-tensor-lowering/.venv-vllm/lib/python3.12/site-packages/vllm/model_executor/determinism/batch_invariant.py",
+  "source_file_sha256": "347cdf3deb9825ec6f9123674f98f3010d842d83791db323857da8ba9b1f3fd7",
+  "function_ast_identical": true,
+  "ttir_sha256": "72b3f6253eeb7abb0a975ee3df0f0d242ea36ff75f61a7cf13443f9d9dff0afd",
+  "triton_version": "3.8.0"
+}

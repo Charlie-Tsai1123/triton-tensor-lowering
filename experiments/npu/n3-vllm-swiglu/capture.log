@@ -1,0 +1,24 @@
+Original kernel AST identical: True
+Grid: (16, 2)
+In file included from /home/charlie-tsai/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpbb8wzhea/main.cpp:17:
+/home/charlie-tsai/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h:39,
+                 from /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h:727,
+                 from /usr/include/c++/15/bits/stl_algobase.h:59,
+                 from /usr/include/c++/15/algorithm:62,
+                 from /tmp/tmpbb8wzhea/main.cpp:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+/home/charlie-tsai/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/include/python3.12/pyconfig.h:1898:9: warning: ‘_XOPEN_SOURCE’ redefined
+ 1898 | #define _XOPEN_SOURCE 700
+      |         ^~~~~~~~~~~~~
+/usr/include/features.h:234:10: note: this is the location of the previous definition
+  234 | # define _XOPEN_SOURCE  800
+      |          ^~~~~~~~~~~~~
+Max error: 0.0
+Correct: True
+Capture: PASS

@@ -1,0 +1,8 @@
+case,median_ms
+A_i64_original,7.74432210769
+B_i32_original,8.43569326984
+C_i64_1dscale,10.9954013913
+D_i32_1dscale,11.2628122667
+E_tile,3.34
+W_whole_off,3.68
+W_whole_on,1.01

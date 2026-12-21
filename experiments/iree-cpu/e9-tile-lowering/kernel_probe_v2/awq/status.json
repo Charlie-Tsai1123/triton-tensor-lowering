@@ -1,0 +1,6 @@
+{
+  "case": "awq",
+  "status": "FAIL",
+  "stage": "iree_compile",
+  "error": "iree_compile: exit 1; log=/home/charlie-tsai/workspace/triton-iree-study/e9-tile-lowering/kernel_probe_v2/awq/iree_compile.log"
+}
